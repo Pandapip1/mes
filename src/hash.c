@@ -237,6 +237,7 @@ hash_table_printer (struct scm *table)
         }
     }
   fdputc ('>', __stdout);
+  return cell_unspecified;
 }
 
 struct scm *

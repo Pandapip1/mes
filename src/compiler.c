@@ -217,22 +217,22 @@ template_p (struct scm *template)
 struct scm *
 template_name (struct scm *template)
 {
-  struct_ref_ (template, TEMPL_NAME);
+  return struct_ref_ (template, TEMPL_NAME);
 }
 struct scm *
 template_arity (struct scm *template)
 {
-  struct_ref_ (template, TEMPL_ARITY);
+  return struct_ref_ (template, TEMPL_ARITY);
 }
 struct scm *
 template_source (struct scm *template)
 {
-  struct_ref_ (template, TEMPL_SOURCE);
+  return struct_ref_ (template, TEMPL_SOURCE);
 }
 struct scm *
 template_module (struct scm *template)
 {
-  struct_ref_ (template, TEMPL_MODULE);
+  return struct_ref_ (template, TEMPL_MODULE);
 }
 struct scm *
 template_code (struct scm *template)
@@ -365,7 +365,7 @@ struct scm *
 template_ref_local (struct scm *template, size_t local_id)
 {
   struct scm *locals = struct_ref_ (template, TEMPL_LOCALS);
-  vector_ref_ (locals, local_id);
+  return vector_ref_ (locals, local_id);
 }
 
 void
