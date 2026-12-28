@@ -37,6 +37,7 @@ struct scm *link_ (struct scm *old_name, struct scm *new_name);
 struct scm *symlink_ (struct scm *old_name, struct scm *new_name);
 struct scm *readlink_ (struct scm *file_name);
 struct scm *canonicalize_path (struct scm *file_name);
+struct scm *strerror_ (struct scm *errnum);
 struct scm *umask_ (struct scm *mode);
 struct scm *utime_ (struct scm *file_name, struct scm *actime, struct scm *modtime);
 struct scm *sleep_ (struct scm *seconds);

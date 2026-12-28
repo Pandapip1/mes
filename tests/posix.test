@@ -98,4 +98,8 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
       (rmdir dir)
       errno)))
 
+(pass-if-equal "strerror"
+    "No such file or directory"
+  (strerror ENOENT))
+
 (result 'report)

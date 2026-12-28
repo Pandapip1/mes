@@ -180,6 +180,7 @@ lib/string/memmove.c
 lib/string/memset.c
 lib/string/strcmp.c
 lib/string/strcpy.c
+lib/string/strerror.c
 lib/string/strncmp.c
 lib/posix/raise.c
 lib/$mes_cpu-mes-$compiler/setjmp.c
@@ -329,7 +330,6 @@ lib/stdlib/strtoull.c
 lib/string/memmem.c
 lib/string/strcat.c
 lib/string/strchr.c
-lib/string/strerror.c
 lib/string/strlwr.c
 lib/string/strncpy.c
 lib/string/strpbrk.c
