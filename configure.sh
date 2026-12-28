@@ -214,7 +214,7 @@ case "$mes_cpu" in
         mes_bits=32;;
 esac
 #
-if $CC --version | grep gcc; then
+if $CC --version | grep -e gcc -e clang; then
     compiler=gcc
 elif $CC --version | grep tcc; then
     compiler=gcc
