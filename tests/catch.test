@@ -89,4 +89,20 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
     3
   (+ 1 2))
 
+(define (nest n)
+  (if (= n 0) '()
+      (list (nest (- n 1)))))
+
+(define (catching-printer o)
+  (core:display (make-struct 'inner '() (lambda (o) #t)))
+  (core:display (nest 50))
+  (core:display (catch #t
+                  (lambda () (car 0))
+                  (lambda (key . args) 'caught))))
+
+(pass-if "catch error from C after a nested evaluation"
+  (string?
+   (with-output-to-string
+     (lambda () (core:display (make-struct 'outer '() catching-printer))))))
+
 (result 'report)
