@@ -34,8 +34,6 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
 
 (pass-if-eq "system*" 256 (system* "false"))
 
-(define ENOENT 2)
-
 (pass-if-equal "stat reports errno"
     ENOENT
   (catch 'system-error
@@ -81,5 +79,23 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
   (catch 'system-error
     (lambda () (canonicalize-path "no-such-file"))
     (lambda args (system-error-errno args))))
+
+(pass-if-equal "canonicalize-path reports ENOTDIR"
+    ENOTDIR
+  (catch 'system-error
+    (lambda () (canonicalize-path "tests/posix.test/no-such-file"))
+    (lambda args (system-error-errno args))))
+
+(pass-if-equal "canonicalize-path reports EACCES"
+    EACCES
+  (let ((dir "canonicalize-test.dir"))
+    (mkdir dir)
+    (chmod dir 0)
+    (let ((errno (catch 'system-error
+                   (lambda () (canonicalize-path (string-append dir "/file")))
+                   (lambda args (system-error-errno args)))))
+      (chmod dir #o700)
+      (rmdir dir)
+      errno)))
 
 (result 'report)

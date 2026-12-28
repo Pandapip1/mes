@@ -24,6 +24,7 @@
 #include "mes/lib.h"
 #include "mes/mes.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -64,6 +65,10 @@ mes_environment (int argc, char **argv)
 #error arch not supported
 #endif
   a = acons (cell_symbol_arch, make_string0 (arch), a);
+
+  a = acons (cstring_to_symbol ("EACCES"), make_number (EACCES), a);
+  a = acons (cstring_to_symbol ("ENOENT"), make_number (ENOENT), a);
+  a = acons (cstring_to_symbol ("ENOTDIR"), make_number (ENOTDIR), a);
 
 #if !MES_MINI
   struct scm *lst = cell_nil;
