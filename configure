@@ -528,7 +528,7 @@ Some influential environment variables:
                      (cons (check-link-c cc (make-dep "whether cc can create executables" #:data "int main () {return 0;}"))
                            deps)
                      deps))
-           (system-libc? (and with-system-libc? (file-name "if cc can create executables" deps)))
+           (system-libc? (and with-system-libc? (file-name "whether cc can create executables" deps)))
            (host-type (or (and cc (let ((dump (gulp-pipe* cc "-dumpmachine")))
                                     (and (not (string-null? dump)) dump))) host-type))
            (host-type-list (string-split host-type #\-))
