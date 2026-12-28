@@ -549,6 +549,11 @@ Some influential environment variables:
                              (else mes-kernel)))
            (mes-compiler (cond (gcc? "gcc") (tcc? "gcc") (mescc? "mescc") (else "bootstrap")))
            (mes-system (string-join (list mes-cpu mes-kernel "mes") "-"))
+           (mes-mescc? (member mes-system '("arm-linux-mes"
+                                            "riscv64-linux-mes"
+                                            "x86-freebsd-mes"
+                                            "x86-linux-mes"
+                                            "x86_64-linux-mes")))
            (bash (or (and (file-exists? "/bin/bash") "/bin/bash")
                      (file-name "bash" deps)
                      ""))
@@ -601,6 +606,7 @@ See \"Porting GNU Mes\" in the manual, or try --with-courage\n" mes-system)
                      ("@mes_cpu@" . ,mes-cpu)
                      ("@mes_libc@" . ,mes-libc)
                      ("@mes_system@" . ,mes-system)
+                     ("@mes_mescc@" . ,(if mes-mescc? "true" "false"))
 
                      ("@abs_top_srcdir@" . ,abs-top-srcdir)
                      ("@abs_top_builddir@" . ,abs-top-builddir)

@@ -67,6 +67,7 @@ mes_cpu=@mes_cpu@
 mes_bits=@mes_bits@
 mes_libc=@mes_libc@
 mes_kernel=@mes_kernel@
+mes_mescc=@mes_mescc@
 
 prefix="@prefix@"
 

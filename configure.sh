@@ -128,6 +128,7 @@ subst () {
     -e s,"@mes_cpu@,$mes_cpu,"\
     -e s,"@mes_libc@,$mes_libc,"\
     -e s,"@mes_system@,$mes_system,"\
+    -e s,"@mes_mescc@,$mes_mescc,"\
     -e s,"@abs_top_srcdir@,$abs_top_srcdir,"\
     -e s,"@abs_top_builddir@,$abs_top_builddir,"\
     -e s,"@top_builddir@,$top_builddir,"\
@@ -232,6 +233,12 @@ fi
 AR=${AR-$(command -v ar)} || true
 
 mes_system=$mes_cpu-$mes_kernel-mes
+case $mes_system in
+    arm-linux-mes|riscv64-linux-mes|x86-freebsd-mes|x86-linux-mes|x86_64-linux-mes)
+        mes_mescc=true;;
+    *)
+        mes_mescc=false;;
+esac
 
 mkdir -p scripts
 subst ${srcdest}build-aux/GNUmakefile.in GNUmakefile

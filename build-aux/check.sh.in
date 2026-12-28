@@ -98,6 +98,9 @@ if test $compiler = gcc -a $mes_libc = mes; then
 fi
 
 (
+    if ! $mes_mescc; then
+        exit 0
+    fi
     cd mescc-lib
     srcdest=../$srcdest
     srcdir=../$srcdir

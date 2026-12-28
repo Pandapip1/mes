@@ -129,6 +129,9 @@ if test -n "$M2_PLANET" && (test "$mes_cpu" == "x86" \
 fi
 
 (
+    if ! $mes_mescc; then
+        exit 0
+    fi
     mkdir -p mescc-lib
     cp config.sh mescc-lib
     cd mescc-lib
