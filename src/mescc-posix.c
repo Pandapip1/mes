@@ -277,9 +277,7 @@ stat__ (char const *variant, struct scm *args)
   if (result != 0)
     {
       if (exception_on_error != cell_f)
-        error (cell_symbol_system_error,
-               cons (make_string0 ("Could not read file attributes"),
-                     file_name));
+        system_error ("Could not read file attributes", file_name);
       else
         return cell_f;
     }

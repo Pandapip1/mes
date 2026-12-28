@@ -34,6 +34,14 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
 
 (pass-if-eq "system*" 256 (system* "false"))
 
+(define ENOENT 2)
+
+(pass-if-equal "stat reports errno"
+    ENOENT
+  (catch 'system-error
+    (lambda () (stat "no-such-file"))
+    (lambda args (system-error-errno args))))
+
 (pass-if-equal "readlink"
     "readlink-target"
   (let ((link "readlink-test.link"))

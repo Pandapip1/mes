@@ -22,6 +22,7 @@
 #include "mes/lib.h"
 #include "mes/mes.h"
 
+#include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
 #include <signal.h>
@@ -247,6 +248,15 @@ current_input_port ()
 }
 
 struct scm *
+system_error (char const *message, struct scm *file_name)
+{
+  int errnum = errno;
+  return error (cell_symbol_system_error,
+                cons (make_string0 (message),
+                      cons (file_name, cons (make_number (errnum), cell_nil))));
+}
+
+struct scm *
 open_ (struct scm *file_name, struct scm *flags)
 {
   int mode = S_IRUSR | S_IWUSR;
@@ -254,8 +264,7 @@ open_ (struct scm *file_name, struct scm *flags)
                           flags->value,
                           mode);
   if (filedes < 0)
-    error (cell_symbol_system_error,
-           cons (make_string0 ("Cannot open file"), file_name));
+    system_error ("Cannot open file", file_name);
   return make_number (filedes);
 }
 
@@ -264,7 +273,7 @@ open_input_file (struct scm *file_name)
 {
   int filedes = mes_open (cell_bytes (file_name->string), O_RDONLY, 0);
   if (filedes == -1)
-    error (cell_symbol_system_error, cons (make_string0 ("No such file or directory"), file_name));
+    system_error ("Cannot open file", file_name);
   return make_number (filedes);
 }
 

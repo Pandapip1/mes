@@ -31,6 +31,14 @@
 (define F_OK 0)
 (define S_IRWXU #o700)
 
+(define (system-error-errno args)
+  "Return the errno of the system-error that a catch handler received as
+ARGS, or #f."
+  (let ((data (and (pair? args) (eq? (car args) 'system-error)
+                   (pair? (cdr args)) (cadr args))))
+    (and (pair? data) (pair? (cdr data)) (pair? (cddr data))
+         (caddr data))))
+
 (define (basename file-name . ext)
   (let ((base (last (string-split file-name #\/)))
         (ext (and (pair? ext) (car ext))))
