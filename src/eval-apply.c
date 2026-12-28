@@ -242,13 +242,13 @@ eval_compiled ()
 {
   /* NOTE: We use the STACK for everything in this function */
 
-  unsigned char inst = OP_UNREACHABLE;
-  unsigned int pc = 0;
-  unsigned int fp = g_stack - 3;
+  volatile unsigned char inst = OP_UNREACHABLE;
+  volatile unsigned int pc = 0;
+  volatile unsigned int fp = g_stack - 3;
 
   /* These live in Scheme memory */
-  struct scm *mark = cell_nil;
-  struct scm *proc = cell_nil;
+  struct scm *volatile mark = cell_nil;
+  struct scm *volatile proc = cell_nil;
   unsigned char *code;
   struct scm *literals = cell_nil;      /* This is cached */
 
