@@ -573,7 +573,8 @@ Some influential environment variables:
                                  line pairs))
                   (loop (read-line in 'concat))))))))
 
-      (when (and (not (member mes-system '("arm-linux-mes"
+      (when (and (not system-libc?)
+                 (not (member mes-system '("arm-linux-mes"
                                            "x86-linux-mes"
                                            "x86_64-linux-mes"
                                            "riscv64-linux-mes")))
