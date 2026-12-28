@@ -190,6 +190,9 @@ fi
 if test "$mes_cpu" = amd64; then
     mes_cpu=x86_64
 fi
+if test "$mes_cpu" = arm64; then
+    mes_cpu=aarch64
+fi
 
 case "$host" in
     *linux-gnu|*linux)
@@ -198,12 +201,14 @@ case "$host" in
         mes_kernel=gnu;;
     *freebsd*)
         mes_kernel=frreebsd;;
+    *darwin*)
+        mes_kernel=darwin;;
     *)
         mes_kernel=linux;;
 esac
 
 case "$mes_cpu" in
-    x86_64|riscv64)
+    aarch64|x86_64|riscv64)
         mes_bits=64;;
     *)
         mes_bits=32;;

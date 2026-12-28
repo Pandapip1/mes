@@ -535,15 +535,18 @@ Some influential environment variables:
            (mes-cpu (car host-type-list))
            (mes-cpu (cond ((member mes-cpu '("i386" "i486" "i586" "i686")) "x86")
                           ((member mes-cpu '("arm" "armv4" "armv7l")) "arm")
+                          ((equal? mes-cpu "arm64") "aarch64")
                           (else mes-cpu)))
-           (mes-bits (if (member mes-cpu '("x86_64" "riscv64")) "64"
+           (mes-bits (if (member mes-cpu '("aarch64" "x86_64" "riscv64")) "64"
                          "32"))
            (mes-libc (if system-libc? "system" "mes"))
            (mes-kernel (car (filter
                              (compose not
-                                      (cut member <> '("pc" "portbld" "unknown" "redhat")))
+                                      (cut member <> '("apple" "pc" "portbld" "unknown" "redhat")))
                              (cdr host-type-list))))
-           (mes-kernel (if (string-prefix? "freebsd" mes-kernel) "freebsd" mes-kernel))
+           (mes-kernel (cond ((string-prefix? "freebsd" mes-kernel) "freebsd")
+                             ((string-prefix? "darwin" mes-kernel) "darwin")
+                             (else mes-kernel)))
            (mes-compiler (cond (gcc? "gcc") (tcc? "gcc") (mescc? "mescc") (else "bootstrap")))
            (mes-system (string-join (list mes-cpu mes-kernel "mes") "-"))
            (bash (or (and (file-exists? "/bin/bash") "/bin/bash")
