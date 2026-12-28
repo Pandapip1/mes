@@ -60,6 +60,7 @@ int utimensat(int dirfd, char const *file_name,
 #define S_ISFIFO(m) (((m) & S_IFMT) == S_IFIFO)
 #define S_ISDIR(m) (((m) & S_IFMT) == S_IFDIR)
 #define S_ISREG(m) (((m) & S_IFMT) == S_IFREG)
+#define S_ISLNK(m) (((m) & S_IFMT) == S_IFLNK)
 
 #define S_IRWXU 00700
 #define S_IXUSR 00100
