@@ -108,7 +108,7 @@ M2_SOURCES =					\
  lib/ctype/isdigit.c				\
  lib/ctype/isxdigit.c				\
  lib/ctype/isspace.c				\
- lib/ctype/isnumber.c				\
+ lib/mes/__mes_isnumber.c			\
  lib/mes/abtol.c				\
  lib/stdlib/atoi.c				\
  lib/string/memcpy.c				\

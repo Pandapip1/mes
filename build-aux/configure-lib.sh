@@ -100,7 +100,7 @@ fi
 
 libmes_SOURCES="
 $libc_mini_shared_SOURCES
-lib/ctype/isnumber.c
+lib/mes/__mes_isnumber.c
 lib/mes/abtol.c
 lib/mes/cast.c
 lib/mes/eputc.c

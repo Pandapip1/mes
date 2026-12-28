@@ -209,7 +209,7 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/stdlib/atoi.c                                   \
     lib/mes/abtol.c                                     \
     lib/ctype/isdigit.c                                 \
-    lib/ctype/isnumber.c                                \
+    lib/mes/__mes_isnumber.c                            \
     lib/ctype/isspace.c                                 \
     lib/ctype/isxdigit.c                                \
     lib/dirent/__getdirentries.c                        \

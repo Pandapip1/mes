@@ -19,9 +19,10 @@
  */
 
 #include <ctype.h>
+#include <mes/lib.h>
 
 int
-isnumber (int c, int base)
+__mes_isnumber (int c, int base)
 {
   if (base == 2)
     return (c >= '0') && (c <= '1');

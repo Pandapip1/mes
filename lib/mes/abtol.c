@@ -40,7 +40,7 @@ abtol (char const **p, int base)
       sign_p = 1;
       s = s + 1;
     }
-  while (isnumber (s[0], base) != 0)
+  while (__mes_isnumber (s[0], base) != 0)
     {
       i = i * base;
       if (s[0] >= 'a')

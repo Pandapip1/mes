@@ -86,7 +86,7 @@ M2-Planet                                               \
     -f ${srcdest}lib/ctype/isdigit.c                    \
     -f ${srcdest}lib/ctype/isxdigit.c                   \
     -f ${srcdest}lib/ctype/isspace.c                    \
-    -f ${srcdest}lib/ctype/isnumber.c                   \
+    -f ${srcdest}lib/mes/__mes_isnumber.c               \
     -f ${srcdest}lib/mes/abtol.c                        \
     -f ${srcdest}lib/stdlib/atoi.c                      \
     -f ${srcdest}lib/string/memcpy.c                    \
