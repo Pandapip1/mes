@@ -56,6 +56,10 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
       (delete-file link)
       type)))
 
+(pass-if-equal "stat of a character device"
+    'char-special
+  (vector-ref (stat "/dev/null") 13))
+
 (pass-if-equal "readlink"
     "readlink-target"
   (let ((link "readlink-test.link"))
