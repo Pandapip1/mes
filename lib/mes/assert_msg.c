@@ -23,9 +23,27 @@
 #include <assert.h>
 #include <stdlib.h>
 
+#if SYSTEM_LIBC
+
+void
+assert_msg (int bool, char *msg)
+{
+  if (bool == 0)
+    {
+      eputs ("assert fail: ");
+      eputs (msg);
+      eputs ("\n");
+      abort ();
+    }
+}
+
+#else // !SYSTEM_LIBC
+
 void
 assert_msg (int bool, char *msg)
 {
   if (bool == 0)
     __assert_fail (msg, 0, 0, 0);
 }
+
+#endif // !SYSTEM_LIBC

@@ -102,6 +102,7 @@ libmes_SOURCES="
 $libc_mini_shared_SOURCES
 lib/mes/__mes_isnumber.c
 lib/mes/abtol.c
+lib/mes/assert_msg.c
 lib/mes/cast.c
 lib/mes/eputc.c
 lib/mes/fdgetc.c
@@ -124,7 +125,6 @@ if test $mes_libc = mes; then
 lib/ctype/isdigit.c
 lib/ctype/isspace.c
 lib/ctype/isxdigit.c
-lib/mes/assert_msg.c
 lib/posix/write.c
 lib/stdlib/atoi.c
 "
