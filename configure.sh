@@ -60,7 +60,6 @@ mes_libc=${mes_libc-mes}
 courageous=${courageous-false}
 
 BASH=${BASH-$(command -v bash || command -v sh)}
-BLOOD_ELF=${BLOOD_ELF-$(command -v blood-elf)}
 CC=${CC-$(command -v gcc)} || true
 CFLAGS=${CFLAGS-}
 CPPFLAGS=${CPPFLAGS-}
@@ -75,9 +74,7 @@ if test ! "$GUILD"; then
     fi
 fi
 GUILE=${GUILE-$(command -v guile)} || true
-HEX2=${HEX2-$(command -v hex2)}
 LDPFLAGS=${LDFLAGS-}
-M1=${M1-$(command -v M1)}
 M2_PLANET=${M2_PLANET-$(command -v M2-Planet)} || true
 KAEM=${KAEM-$(command -v kaem)} || true
 MES_FOR_BUILD=${MES_FOR_BUILD-$(command -v mes || command -v guile || echo mes)}
@@ -239,6 +236,10 @@ case $mes_system in
     *)
         mes_mescc=false;;
 esac
+
+BLOOD_ELF=${BLOOD_ELF-$(command -v blood-elf)} || test $mes_mescc = false
+HEX2=${HEX2-$(command -v hex2)} || test $mes_mescc = false
+M1=${M1-$(command -v M1)} || test $mes_mescc = false
 
 mkdir -p scripts
 subst ${srcdest}build-aux/GNUmakefile.in GNUmakefile
