@@ -39,8 +39,8 @@
 
 /** Code: */
 
-#include "mes/mes.h"
 #include "mes/lib.h"
+#include "mes/mes.h"
 #include <string.h>
 
 /* Helper */
