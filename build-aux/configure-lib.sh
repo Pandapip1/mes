@@ -214,6 +214,7 @@ lib/stub/mkdir.c
 lib/stub/nanosleep.c
 lib/stub/pipe.c
 lib/stub/readdir.c
+lib/stub/readlink.c
 lib/stub/rename.c
 lib/stub/rmdir.c
 lib/stub/stat.c
@@ -255,6 +256,7 @@ lib/linux/nanosleep.c
 lib/linux/pipe.c
 lib/linux/_read.c
 lib/linux/readdir.c
+lib/linux/readlink.c
 lib/linux/rename.c
 lib/linux/rmdir.c
 lib/linux/stat.c
@@ -442,7 +444,6 @@ lib/linux/getrusage.c
 lib/linux/getuid.c
 lib/linux/ioctl.c
 lib/linux/mknod.c
-lib/linux/readlink.c
 lib/linux/setgid.c
 lib/linux/settimer.c
 lib/linux/setuid.c

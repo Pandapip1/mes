@@ -278,6 +278,7 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/linux/read.c                                    \
     lib/linux/_read.c                                   \
     lib/linux/readdir.c                                 \
+    lib/linux/readlink.c                                \
     lib/linux/rename.c                                  \
     lib/linux/rmdir.c                                   \
     lib/linux/stat.c                                    \

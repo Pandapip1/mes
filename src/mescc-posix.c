@@ -389,6 +389,21 @@ symlink_ (struct scm *old_name, struct scm *new_name)
 }
 
 struct scm *
+readlink_ (struct scm *file_name)
+{
+  if (file_name->type != TSTRING)
+    error (cell_symbol_wrong_type_arg,
+           cons (file_name, cstring_to_symbol ("readlink")));
+  ssize_t size = readlink (cell_bytes (file_name->string), g_buf, MAX_STRING);
+  if (size < 0)
+    error (cell_symbol_system_error,
+           cons (make_string0 ("Could not read symbolic link"),
+                 file_name));
+  assert_max_string (size, "readlink", g_buf);
+  return make_string (g_buf, size);
+}
+
+struct scm *
 umask_ (struct scm *args)
 {
   mode_t mask;

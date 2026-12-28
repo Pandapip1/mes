@@ -38,6 +38,7 @@ a = init_builtin (&index, "mkdir", 1, &mkdir_, a);
 a = init_builtin (&index, "rmdir", 1, &rmdir_, a);
 a = init_builtin (&index, "link", 2, &link_, a);
 a = init_builtin (&index, "symlink", 2, &symlink_, a);
+a = init_builtin (&index, "readlink", 1, &readlink_, a);
 a = init_builtin (&index, "umask", -1, &umask_, a);
 a = init_builtin (&index, "utime", 3, &utime_, a);
 a = init_builtin (&index, "sleep", 1, &sleep_, a);
