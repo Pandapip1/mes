@@ -155,6 +155,7 @@ lib/mes/__buffered_read.c
 lib/mes/__mes_debug.c
 lib/posix/execv.c
 lib/posix/getcwd.c
+lib/posix/realpath.c
 lib/posix/getenv.c
 lib/posix/isatty.c
 lib/posix/open.c
@@ -340,7 +341,6 @@ lib/stub/ldexp.c
 lib/stub/mprotect.c
 lib/stub/localtime.c
 lib/stub/putenv.c
-lib/stub/realpath.c
 lib/stub/sigemptyset.c
 "
 

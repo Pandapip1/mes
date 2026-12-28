@@ -223,6 +223,7 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/mes/__mes_debug.c                               \
     lib/posix/execv.c                                   \
     lib/posix/getcwd.c                                  \
+    lib/posix/realpath.c                                \
     lib/posix/getenv.c                                  \
     lib/posix/isatty.c                                  \
     lib/posix/open.c                                    \
