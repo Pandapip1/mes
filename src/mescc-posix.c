@@ -228,6 +228,12 @@ statbuf_to_vector (struct stat *buf)
     vector_set_x_ (v, 13, cstring_to_symbol ("fifo"));
   else if (S_ISLNK (buf->st_mode))
     vector_set_x_ (v, 13, cstring_to_symbol ("symlink"));
+  else if (S_ISSOCK (buf->st_mode))
+    vector_set_x_ (v, 13, cstring_to_symbol ("socket"));
+  else if (S_ISCHR (buf->st_mode))
+    vector_set_x_ (v, 13, cstring_to_symbol ("char-special"));
+  else if (S_ISBLK (buf->st_mode))
+    vector_set_x_ (v, 13, cstring_to_symbol ("block-special"));
   else
     vector_set_x_ (v, 13, cstring_to_symbol ("unknown"));
 
