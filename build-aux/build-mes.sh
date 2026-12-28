@@ -40,7 +40,7 @@ done
 if test $mes_libc = system; then
     LIBS=-lmes
 fi
-if [ "$compiler" = "gcc" ]
+if [ "$compiler" = "gcc" -a $mes_libc = mes ]
 then
   # Make it possible to resolve raise(), required by libgcc.a, provided in
   # libc.a.  The final command line has to have "-lc -lgcc -lc".

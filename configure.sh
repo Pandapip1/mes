@@ -270,10 +270,12 @@ cat >> include/mes/config.h <<EOF
 #define MES_VERSION "$VERSION"
 EOF
 
-mkdir -p include/arch
-cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/kernel-stat.h include/arch
-cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/signal.h include/arch
-cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/syscall.h include/arch
+if test $mes_libc = mes; then
+    mkdir -p include/arch
+    cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/kernel-stat.h include/arch
+    cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/signal.h include/arch
+    cp -f -v ${srcdest}include/${mes_kernel}/${mes_cpu}/syscall.h include/arch
+fi
 
 cat <<EOF
 GNU Mes is configured for

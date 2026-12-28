@@ -26,17 +26,19 @@
 trap 'test -f .log && cat .log' EXIT
 
 mkdir -p $mes_cpu-mes
-cp ${srcdest}lib/$mes_kernel/$mes_cpu-mes-$compiler/crt1.c .
-compile crt1.c
-cp crt1.o $mes_cpu-mes
-if test -e crt1.s; then
-    cp crt1.s $mes_cpu-mes
-fi
+if test $mes_libc = mes; then
+    cp ${srcdest}lib/$mes_kernel/$mes_cpu-mes-$compiler/crt1.c .
+    compile crt1.c
+    cp crt1.o $mes_cpu-mes
+    if test -e crt1.s; then
+        cp crt1.s $mes_cpu-mes
+    fi
 
-archive libc-mini.a $libc_mini_SOURCES
-cp libc-mini.a $mes_cpu-mes
-if test -e libc-mini.s; then
-    cp libc-mini.s $mes_cpu-mes
+    archive libc-mini.a $libc_mini_SOURCES
+    cp libc-mini.a $mes_cpu-mes
+    if test -e libc-mini.s; then
+        cp libc-mini.s $mes_cpu-mes
+    fi
 fi
 
 archive libmes.a $libmes_SOURCES
@@ -45,18 +47,20 @@ if test -e libmes.s; then
     cp libmes.s $mes_cpu-mes
 fi
 
+if test $mes_libc = system; then
+    exit 0
+fi
+
 archive libmescc.a $libmescc_SOURCES
 cp libmescc.a $mes_cpu-mes
 if test -e libmescc.s; then
     cp libmescc.s $mes_cpu-mes
 fi
 
-if test $mes_libc = mes; then
-    archive libc.a $libc_SOURCES
-    cp libc.a $mes_cpu-mes
-    if test -e libc.s; then
-        cp libc.s $mes_cpu-mes
-    fi
+archive libc.a $libc_SOURCES
+cp libc.a $mes_cpu-mes
+if test -e libc.s; then
+    cp libc.s $mes_cpu-mes
 fi
 
 archive libc+tcc.a $libc_tcc_SOURCES

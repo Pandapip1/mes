@@ -78,7 +78,7 @@ if test $bootstrap = true; then
     export AM_CFLAGS AM_CPPFLAGS
 fi
 
-if test $compiler = gcc; then
+if test $compiler = gcc -a $mes_libc = mes; then
     (
         cd gcc-lib
         srcdest=../$srcdest

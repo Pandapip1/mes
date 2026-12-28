@@ -43,7 +43,7 @@ if $courageous; then
     set +e
 fi
 
-if test "$compiler" != bootstrap; then
+if test "$compiler" != bootstrap -a $mes_libc = mes; then
     ${SHELL} ${srcdest}build-aux/build-scaffold.sh
 fi
 
@@ -74,9 +74,13 @@ fi
         fi
 
         ${SHELL} ${srcdest}build-aux/build-lib.sh
-        cp crt1.o ..
+        if test $mes_libc = mes; then
+            cp crt1.o ..
+        fi
     fi
-    compiler=gcc ${SHELL} ${srcdest}build-aux/build-source-lib.sh
+    if test $mes_libc = mes; then
+        compiler=gcc ${SHELL} ${srcdest}build-aux/build-source-lib.sh
+    fi
 )
 
 
