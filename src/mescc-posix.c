@@ -226,6 +226,8 @@ statbuf_to_vector (struct stat *buf)
     vector_set_x_ (v, 13, cstring_to_symbol ("regular"));
   else if (S_ISFIFO (buf->st_mode))
     vector_set_x_ (v, 13, cstring_to_symbol ("fifo"));
+  else if (S_ISLNK (buf->st_mode))
+    vector_set_x_ (v, 13, cstring_to_symbol ("symlink"));
   else
     vector_set_x_ (v, 13, cstring_to_symbol ("unknown"));
 
