@@ -410,6 +410,15 @@ readlink_ (struct scm *file_name)
 }
 
 struct scm *
+strerror_ (struct scm *errnum)
+{
+  if (errnum->type != TNUMBER)
+    error (cell_symbol_wrong_type_arg,
+           cons (errnum, cstring_to_symbol ("strerror")));
+  return make_string0 (strerror (errnum->value));
+}
+
+struct scm *
 canonicalize_path (struct scm *file_name)
 {
   if (file_name->type != TSTRING)
