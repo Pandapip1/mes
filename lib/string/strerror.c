@@ -1,6 +1,7 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
  * Copyright © 2018,2019 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -22,49 +23,50 @@
 #include <string.h>
 
 char *sys_errlist[] = {
-  "error 00",
-  "error 01",
-  "error 02",
-  "error 03",
-  "error 04",
-  "error 05",
-  "error 06",
-  "error 07",
-  "error 08",
-  "error 09",
-  "error 10",
-  "error 11",
-  "error 12",
-  "error 13",
-  "error 14",
-  "error 15",
-  "error 16",
-  "error 17",
-  "error 18",
-  "error 19",
-  "error 20",
-  "error 21",
-  "error 22",
-  "error 23",
-  "error 24",
-  "error 25",
-  "error 26",
-  "error 27",
-  "error 28",
-  "error 29",
-  "error 30",
-  "error 31",
-  "error 32",
-  "error 33",
-  "error 34",
-  "error 35",
-  "error 36",
-  "error 37",
-  "error 38",
-  "error 39",
+  "Success",
+  "Operation not permitted",
+  "No such file or directory",
+  "No such process",
+  "Interrupted system call",
+  "Input/output error",
+  "No such device or address",
+  "Argument list too long",
+  "Exec format error",
+  "Bad file descriptor",
+  "No child processes",
+  "Resource temporarily unavailable",
+  "Cannot allocate memory",
+  "Permission denied",
+  "Bad address",
+  "Block device required",
+  "Device or resource busy",
+  "File exists",
+  "Invalid cross-device link",
+  "No such device",
+  "Not a directory",
+  "Is a directory",
+  "Invalid argument",
+  "Too many open files in system",
+  "Too many open files",
+  "Inappropriate ioctl for device",
+  "Text file busy",
+  "File too large",
+  "No space left on device",
+  "Illegal seek",
+  "Read-only file system",
+  "Too many links",
+  "Broken pipe",
+  "Numerical argument out of domain",
+  "Numerical result out of range",
+  "Resource deadlock avoided",
+  "File name too long",
+  "No locks available",
+  "Function not implemented",
+  "Directory not empty",
+  "Too many levels of symbolic links",
 };
 
-int sys_nerr = 39;
+int sys_nerr = sizeof (sys_errlist) / sizeof (sys_errlist[0]);
 
 char *
 strerror (int errnum)
@@ -75,7 +77,7 @@ strerror (int errnum)
       eputs (itoa (errnum));
       eputs ("\n");
     }
-  if (errnum > 0 && errnum <= sys_nerr)
+  if (errnum >= 0 && errnum < sys_nerr)
     return sys_errlist[errnum];
   return "sterror: unknown error";
 }

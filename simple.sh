@@ -250,6 +250,7 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/string/memset.c                                 \
     lib/string/strcmp.c                                 \
     lib/string/strcpy.c                                 \
+    lib/string/strerror.c                               \
     lib/string/strncmp.c                                \
                                                         \
     lib/linux/lseek.c                                   \

@@ -118,6 +118,7 @@ lib/tests/string/50-memcmp.c
 lib/tests/string/50-strcmp.c
 lib/tests/string/50-strcmp-itoa.c
 lib/tests/string/50-strcpy.c
+lib/tests/string/50-strerror.c
 lib/tests/string/50-strncmp.c
 lib/tests/posix/50-open-read.c
 lib/tests/posix/50-realpath.c
