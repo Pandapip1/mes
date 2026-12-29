@@ -1,6 +1,7 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
  * Copyright © 2017,2018,2019 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -19,36 +20,35 @@
  */
 
 #include <setjmp.h>
-#include <stdlib.h>
 
-void
-longjmp (jmp_buf env, int val)
-{
-  val = val == 0 ? 1 : val;
-  // *INDENT-OFF*
-  asm (
-       "mov    0x00(%rdi),%rbp\n\t"     // env->__bp
-       "mov    0x08(%rdi),%rbx\n\t"     // env->__pc
-       "mov    0x10(%rdi),%rsp\n\t"     // env->__sp
-       "jmp    *%rbx\n\t"               // jmp *PC
-       );
-  // *INDENT-ON*
-  // not reached
-  exit (42);
-}
+asm (".global longjmp\n\t"
+     ".type longjmp, @function\n\t"
+     "longjmp:\n\t"
+     "mov 0x00(%rdi),%rbx\n\t"
+     "mov 0x08(%rdi),%rbp\n\t"
+     "mov 0x10(%rdi),%r12\n\t"
+     "mov 0x18(%rdi),%r13\n\t"
+     "mov 0x20(%rdi),%r14\n\t"
+     "mov 0x28(%rdi),%r15\n\t"
+     "mov 0x30(%rdi),%rsp\n\t"
+     "xor %eax,%eax\n\t"
+     "test %esi,%esi\n\t"
+     "sete %al\n\t"
+     "add %esi,%eax\n\t"
+     "jmp *0x38(%rdi)\n\t");
 
-int
-setjmp (jmp_buf env)
-{
-  long *p;
-  // *INDENT-OFF*
-  asm ("mov    %%rbp,%0"
-       : "=r" (p)
-       : //no inputs ""
-       );
-  // *INDENT-ON*
-  env[0].__bp = (long) p;
-  env[0].__pc = p[1];
-  env[0].__sp = p[0];
-  return 0;
-}
+asm (".global setjmp\n\t"
+     ".type setjmp, @function\n\t"
+     "setjmp:\n\t"
+     "mov %rbx,0x00(%rdi)\n\t"
+     "mov %rbp,0x08(%rdi)\n\t"
+     "mov %r12,0x10(%rdi)\n\t"
+     "mov %r13,0x18(%rdi)\n\t"
+     "mov %r14,0x20(%rdi)\n\t"
+     "mov %r15,0x28(%rdi)\n\t"
+     "lea 0x08(%rsp),%rdx\n\t"
+     "mov %rdx,0x30(%rdi)\n\t"
+     "mov (%rsp),%rdx\n\t"
+     "mov %rdx,0x38(%rdi)\n\t"
+     "xor %eax,%eax\n\t"
+     "ret\n\t");

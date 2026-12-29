@@ -51,6 +51,13 @@ typedef struct
   long __lr;
   long __registers[14]; /* Note: Keep in sync with lib/riscv64-mes-gcc/setjmp.c */
 } __jmp_buf;
+#elif __x86_64__ && (__GNUC__ || __TINYC__)
+typedef struct
+{
+  long __registers[6]; /* Note: Keep in sync with lib/x86_64-mes-gcc/setjmp.c */
+  long __sp;
+  long __pc;
+} __jmp_buf;
 #else
 typedef struct
 {
