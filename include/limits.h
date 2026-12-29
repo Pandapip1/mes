@@ -33,6 +33,7 @@
 
 #define NAME_MAX 255
 #define PATH_MAX 512
+#define SYMLOOP_MAX 40
 #define _POSIX_OPEN_MAX 16
 
 #endif // ! SYSTEM_LIBC

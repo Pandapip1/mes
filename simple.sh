@@ -226,6 +226,7 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/posix/getenv.c                                  \
     lib/posix/isatty.c                                  \
     lib/posix/open.c                                    \
+    lib/posix/realpath.c                                \
     lib/posix/setenv.c                                  \
     lib/posix/wait.c                                    \
     lib/stdio/fgetc.c                                   \

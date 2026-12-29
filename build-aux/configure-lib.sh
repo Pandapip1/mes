@@ -158,6 +158,7 @@ lib/posix/getcwd.c
 lib/posix/getenv.c
 lib/posix/isatty.c
 lib/posix/open.c
+lib/posix/realpath.c
 lib/posix/buffered-read.c
 lib/posix/setenv.c
 lib/posix/wait.c
@@ -340,7 +341,6 @@ lib/stub/ldexp.c
 lib/stub/mprotect.c
 lib/stub/localtime.c
 lib/stub/putenv.c
-lib/stub/realpath.c
 lib/stub/sigemptyset.c
 "
 
