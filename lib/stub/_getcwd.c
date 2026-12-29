@@ -29,6 +29,6 @@ _getcwd (char *buffer, size_t size)
   if (__mes_debug () && !stub)
     eputs ("_getcwd stub\n");
   stub = 1;
-  errno = 0;
+  errno = ENOSYS;
   return 0;
 }

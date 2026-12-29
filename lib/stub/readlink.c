@@ -1,7 +1,7 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
  * Copyright © 2019 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
- * Copyright © 2026 PandapipBot <gavinnjohn+githubrobot@gmail.com>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -29,6 +29,6 @@ readlink (char const *file_name, char *buffer, size_t size)
   if (__mes_debug () && !stub)
     eputs ("readlink stub\n");
   stub = 1;
-  errno = 0;
-  return 0;
+  errno = EINVAL;
+  return -1;
 }

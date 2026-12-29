@@ -30,6 +30,6 @@ stat (char const *file_name, struct stat *statbuf)
   if (__mes_debug () && !stub)
     eputs ("stat\n");
   stub = 1;
-  errno = 0;
-  return 0;
+  errno = ENOSYS;
+  return -1;
 }
