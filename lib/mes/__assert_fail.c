@@ -20,6 +20,7 @@
 
 #include <mes/lib.h>
 #include <assert.h>
+#include <stdlib.h>
 
 void
 __assert_fail (char const *msg, char const *file, unsigned line,
@@ -43,6 +44,5 @@ __assert_fail (char const *msg, char const *file, unsigned line,
   eputs ("assert fail: ");
   eputs (msg);
   eputs ("\n");
-  char *fail = 0;
-  fail[0] = 0;
+  abort ();
 }

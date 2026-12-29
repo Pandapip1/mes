@@ -111,6 +111,7 @@ lib/tests/scaffold/46-function-static.c
 lib/tests/scaffold/47-function-expression.c
 lib/tests/scaffold/48-global-static.c
 lib/tests/assert/50-assert.c
+lib/tests/assert/50-assert-fail.c
 lib/tests/mes/50-itoa.c
 lib/tests/posix/50-getenv.c
 lib/tests/stdlib/50-abort-blocked.c

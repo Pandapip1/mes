@@ -226,8 +226,11 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/posix/getenv.c                                  \
     lib/posix/isatty.c                                  \
     lib/posix/open.c                                    \
+    lib/posix/raise.c                                   \
     lib/posix/realpath.c                                \
     lib/posix/setenv.c                                  \
+    lib/posix/sigaddset.c                               \
+    lib/posix/sigemptyset.c                             \
     lib/posix/wait.c                                    \
     lib/stdio/fgetc.c                                   \
     lib/stdio/fputc.c                                   \
@@ -237,9 +240,11 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/stdio/putc.c                                    \
     lib/stdio/putchar.c                                 \
     lib/stdio/ungetc.c                                  \
+    lib/stdlib/abort.c                                  \
     lib/stdlib/calloc.c                                 \
     lib/stdlib/free.c                                   \
     lib/linux/getpid.c                                  \
+    lib/linux/kill.c                                    \
     lib/linux/malloc.c                                  \
     lib/linux/pipe.c                                    \
     lib/stdlib/realloc.c                                \
@@ -283,6 +288,8 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/linux/readlink.c                                \
     lib/linux/rename.c                                  \
     lib/linux/rmdir.c                                   \
+    lib/linux/signal.c                                  \
+    lib/linux/sigprogmask.c                             \
     lib/linux/stat.c                                    \
     lib/linux/symlink.c                                 \
     lib/linux/time.c                                    \
