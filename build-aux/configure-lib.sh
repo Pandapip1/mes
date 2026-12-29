@@ -183,6 +183,7 @@ lib/string/strcpy.c
 lib/string/strerror.c
 lib/string/strncmp.c
 lib/posix/raise.c
+lib/stdlib/abort.c
 lib/$mes_cpu-mes-$compiler/setjmp.c
 "
 
@@ -374,7 +375,6 @@ lib/stdio/fscanf.c
 lib/stdio/perror.c
 lib/stdio/vfscanf.c
 lib/stdlib/__exit.c
-lib/stdlib/abort.c
 lib/stdlib/abs.c
 lib/stdlib/alloca.c
 lib/stdlib/atexit.c

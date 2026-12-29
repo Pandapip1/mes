@@ -75,6 +75,11 @@ M2-Planet                                               \
     -f ${srcdest}include/mes/builtins.h                 \
     -f ${srcdest}include/mes/symbols.h                  \
                                                         \
+    -f ${srcdest}include/signal.h                       \
+    -f ${srcdest}lib/linux/getpid.c                     \
+    -f ${srcdest}lib/linux/kill.c                       \
+    -f ${srcdest}lib/posix/raise.c                      \
+    -f ${srcdest}lib/stdlib/abort.c                     \
     -f ${srcdest}lib/mes/__assert_fail.c                \
     -f ${srcdest}lib/mes/assert_msg.c                   \
                                                         \
@@ -104,7 +109,6 @@ M2-Planet                                               \
     -f ${srcdest}lib/linux/ioctl3.c                     \
     -f ${srcdest}include/sys/ioctl.h                    \
     -f ${srcdest}lib/m2/isatty.c                        \
-    -f ${srcdest}include/signal.h                       \
     -f ${srcdest}lib/linux/fork.c                       \
     -f ${srcdest}lib/m2/execve.c                        \
     -f ${srcdest}lib/m2/execv.c                         \

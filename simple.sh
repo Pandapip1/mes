@@ -240,6 +240,9 @@ $CC -g -D HAVE_CONFIG_H=1                               \
     lib/stdlib/calloc.c                                 \
     lib/stdlib/free.c                                   \
     lib/linux/getpid.c                                  \
+    lib/linux/kill.c                                    \
+    lib/posix/raise.c                                   \
+    lib/stdlib/abort.c                                  \
     lib/linux/malloc.c                                  \
     lib/linux/pipe.c                                    \
     lib/stdlib/realloc.c                                \
