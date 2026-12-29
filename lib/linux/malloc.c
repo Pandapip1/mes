@@ -36,7 +36,8 @@ malloc (size_t size)
   __brk = (char*) (((uintptr_t) __brk
                     + sizeof (max_align_t) - 1) & -sizeof (max_align_t));
 #endif
-  if (brk (__brk + size) == -1)
+  char *end = __brk + size;
+  if (brk (end) != cast_charp_to_long (end))
     return 0;
   char *p = __brk;
   __brk = __brk + size;
