@@ -123,7 +123,7 @@ fi
 "
     MES_CHECKING_BUILTIN_LIBS="-l mescc"
     export MES_CHECKING_BUILTIN_LIBS
-    AR="${srcdest}pre-inst-env mesar"
-    CC="${srcdest}pre-inst-env mescc"
+    AR="../pre-inst-env mesar"
+    CC="../pre-inst-env mescc"
     ../pre-inst-env ${SHELL} ${srcdest}build-aux/check-mescc.sh
 )
