@@ -42,6 +42,12 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
     (lambda () (stat "no-such-file"))
     (lambda args (system-error-errno args))))
 
+(pass-if-equal "open-input-file reports errno"
+    ENOENT
+  (catch 'system-error
+    (lambda () (open-input-file "no-such-file"))
+    (lambda args (system-error-errno args))))
+
 (pass-if-equal "readlink"
     "readlink-target"
   (let ((link "readlink-test.link"))
