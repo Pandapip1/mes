@@ -1,6 +1,6 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
- * Copyright © 2017,2018 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -18,11 +18,35 @@
  * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#if SYSTEM_LIBC
+#error "SYSTEM_LIBC not supported"
+#endif
+
 #include <mes/lib.h>
+#include <errno.h>
 #include <signal.h>
+#include <string.h>
 
 int
-sigemptyset (sigset_t * set)
+main ()
 {
+  sigset_t empty;
+  sigset_t set;
+  memset (&empty, 1, sizeof (sigset_t));
+  sigemptyset (&empty);
+  sigemptyset (&set);
+  if (memcmp (&set, &empty, sizeof (sigset_t)) != 0)
+    return 1;
+  if (sigaddset (&set, SIGABRT) != 0)
+    return 2;
+  if (memcmp (&set, &empty, sizeof (sigset_t)) == 0)
+    return 3;
+  if (sigdelset (&set, SIGABRT) != 0)
+    return 4;
+  if (memcmp (&set, &empty, sizeof (sigset_t)) != 0)
+    return 5;
+  errno = 0;
+  if (sigaddset (&set, 0) != -1 || errno != EINVAL)
+    return 6;
   return 0;
 }

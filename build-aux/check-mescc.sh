@@ -124,6 +124,7 @@ lib/tests/string/50-strerror.c
 lib/tests/string/50-strncmp.c
 lib/tests/posix/50-open-read.c
 lib/tests/posix/50-realpath.c
+lib/tests/posix/50-sigset.c
 lib/tests/scaffold/51-pointer-sub.c
 lib/tests/scaffold/54-argc.c
 lib/tests/scaffold/54-argv.c

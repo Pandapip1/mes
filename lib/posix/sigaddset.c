@@ -1,6 +1,7 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
  * Copyright © 2018 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -19,10 +20,19 @@
  */
 
 #include <mes/lib.h>
+#include <errno.h>
 #include <signal.h>
 
 int
-sigdelset (sigset_t * set, int signum)
+sigaddset (sigset_t * set, int signum)
 {
+  if (signum < 1 || signum > _NSIG)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+  size_t bit = signum - 1;
+  size_t item_bits = 8 * sizeof (set->items[0]);
+  set->items[bit / item_bits] |= 1UL << (bit % item_bits);
   return 0;
 }

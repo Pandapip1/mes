@@ -161,6 +161,9 @@ lib/posix/open.c
 lib/posix/realpath.c
 lib/posix/buffered-read.c
 lib/posix/setenv.c
+lib/posix/sigaddset.c
+lib/posix/sigdelset.c
+lib/posix/sigemptyset.c
 lib/posix/wait.c
 lib/stdio/fgetc.c
 lib/stdio/fputc.c
@@ -341,7 +344,6 @@ lib/stub/ldexp.c
 lib/stub/mprotect.c
 lib/stub/localtime.c
 lib/stub/putenv.c
-lib/stub/sigemptyset.c
 "
 
 libc_gnu_SOURCES="
@@ -420,9 +422,7 @@ lib/stub/setbuf.c
 lib/stub/setgrent.c
 lib/stub/setlocale.c
 lib/stub/setvbuf.c
-lib/stub/sigaddset.c
 lib/stub/sigblock.c
-lib/stub/sigdelset.c
 lib/stub/sigsetmask.c
 lib/stub/sin.c
 lib/stub/sqrt.c
