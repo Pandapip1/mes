@@ -18,14 +18,18 @@
  * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
 void *
 calloc (size_t nmemb, size_t size)
 {
+  if (size != 0 && nmemb > SIZE_MAX / size)
+    return 0;
   size_t count = nmemb * size;
   void *p = malloc (count);
-  memset (p, 0, count);
+  if (p != 0)
+    memset (p, 0, count);
   return p;
 }
