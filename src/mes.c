@@ -67,8 +67,18 @@ mes_environment (int argc, char **argv)
   a = acons (cell_symbol_arch, make_string0 (arch), a);
 
   a = acons (cstring_to_symbol ("EACCES"), make_number (EACCES), a);
+  a = acons (cstring_to_symbol ("EINTR"), make_number (EINTR), a);
+  a = acons (cstring_to_symbol ("EIO"), make_number (EIO), a);
+  a = acons (cstring_to_symbol ("EISDIR"), make_number (EISDIR), a);
+  a = acons (cstring_to_symbol ("ELOOP"), make_number (ELOOP), a);
+  a = acons (cstring_to_symbol ("EMFILE"), make_number (EMFILE), a);
+  a = acons (cstring_to_symbol ("ENAMETOOLONG"), make_number (ENAMETOOLONG), a);
+  a = acons (cstring_to_symbol ("ENFILE"), make_number (ENFILE), a);
   a = acons (cstring_to_symbol ("ENOENT"), make_number (ENOENT), a);
+  a = acons (cstring_to_symbol ("ENOMEM"), make_number (ENOMEM), a);
   a = acons (cstring_to_symbol ("ENOTDIR"), make_number (ENOTDIR), a);
+  a = acons (cstring_to_symbol ("ENXIO"), make_number (ENXIO), a);
+  a = acons (cstring_to_symbol ("EOVERFLOW"), make_number (EOVERFLOW), a);
 
 #if !MES_MINI
   struct scm *lst = cell_nil;

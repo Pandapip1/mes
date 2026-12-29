@@ -50,6 +50,7 @@ extern int errno;
 #define ENOTDIR 20
 #define EISDIR  21
 #define EINVAL  22
+#define ENFILE  23
 #define EMFILE  24
 #define ENOSPC  28
 #define ESPIPE  29
@@ -59,6 +60,7 @@ extern int errno;
 #define ENAMETOOLONG 36
 #define ENOSYS  38
 #define ELOOP   40
+#define EOVERFLOW 75
 
 #if !__MESC__ && ! __M2__
 //extern char const *const sys_errlist[];
