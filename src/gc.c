@@ -80,16 +80,19 @@ gc_init ()
   /* Allocate the heap */
   long arena_bytes = arena_bytes_ ();
   g_arena = malloc (arena_bytes);
+  assert_msg (g_arena != 0, "gc_init: out of memory for MES_ARENA");
   g_cells = (struct scm *) g_arena;
   g_cells_end = (struct scm *) (g_arena + arena_bytes);
   g_free = g_cells;
 
   /* Allocate stack */
   STACK = malloc (STACK_SIZE * sizeof (struct scm **));
+  assert_msg (STACK != 0, "gc_init: out of memory for MES_STACK");
   stack_init ();
 
   /* FIXME: remove MES_MAX_STRING, grow dynamically. */
   g_buf = malloc (MAX_STRING);
+  assert_msg (g_buf != 0, "gc_init: out of memory for MES_MAX_STRING");
 }
 
 long
