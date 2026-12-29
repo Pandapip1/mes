@@ -1,6 +1,7 @@
 /* -*-comment-start: "//";comment-end:""-*-
  * GNU Mes --- Maxwell Equations of Software
  * Copyright © 2018,2019 Jan (janneke) Nieuwenhuizen <janneke@gnu.org>
+ * Copyright © 2026 Gavin John <gavinnjohn@gmail.com>
  *
  * This file is part of GNU Mes.
  *
@@ -18,15 +19,23 @@
  * along with GNU Mes.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <mes/lib.h>
 #include <signal.h>
+#include <stdlib.h>
+
+#define SHELL_SIGNAL_STATUS_BASE 128
 
 void
 abort (void)
 {
-  if (raise (SIGABRT) < 0) /* could not raise SIGABRT */
-    {
-      /* Fail in any way possible */
-      unsigned char* x = (unsigned char*) 0;
-      *x = 2;
-    }
+  raise (SIGABRT);
+#if !__M2__
+  sigset_t set;
+  signal (SIGABRT, SIG_DFL);
+  sigemptyset (&set);
+  sigaddset (&set, SIGABRT);
+  sigprocmask (SIG_UNBLOCK, &set, 0);
+  raise (SIGABRT);
+#endif
+  _exit (SHELL_SIGNAL_STATUS_BASE + SIGABRT);
 }

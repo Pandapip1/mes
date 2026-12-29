@@ -173,6 +173,7 @@ lib/stdio/getchar.c
 lib/stdio/putc.c
 lib/stdio/putchar.c
 lib/stdio/ungetc.c
+lib/stdlib/abort.c
 lib/stdlib/calloc.c
 lib/stdlib/free.c
 lib/stdlib/realloc.c
@@ -211,8 +212,10 @@ lib/stub/fcntl.c
 lib/stub/fork.c
 lib/stub/fstat.c
 lib/stub/_getcwd.c
+lib/stub/getpid.c
 lib/stub/gettimeofday.c
 lib/stub/ioctl3.c
+lib/stub/kill.c
 lib/stub/link.c
 lib/stub/lstat.c
 lib/stub/mkdir.c
@@ -222,6 +225,7 @@ lib/stub/readdir.c
 lib/stub/readlink.c
 lib/stub/rename.c
 lib/stub/rmdir.c
+lib/stub/signal.c
 lib/stub/sigprocmask.c
 lib/stub/stat.c
 lib/stub/symlink.c
@@ -265,6 +269,7 @@ lib/linux/readdir.c
 lib/linux/readlink.c
 lib/linux/rename.c
 lib/linux/rmdir.c
+lib/linux/signal.c
 lib/linux/sigprogmask.c
 lib/linux/stat.c
 lib/linux/symlink.c
@@ -378,7 +383,6 @@ lib/stdio/fscanf.c
 lib/stdio/perror.c
 lib/stdio/vfscanf.c
 lib/stdlib/__exit.c
-lib/stdlib/abort.c
 lib/stdlib/abs.c
 lib/stdlib/alloca.c
 lib/stdlib/atexit.c
@@ -449,7 +453,6 @@ lib/linux/mknod.c
 lib/linux/setgid.c
 lib/linux/settimer.c
 lib/linux/setuid.c
-lib/linux/signal.c
 "
 fi
 

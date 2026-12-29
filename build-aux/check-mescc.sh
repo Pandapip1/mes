@@ -113,6 +113,8 @@ lib/tests/scaffold/48-global-static.c
 lib/tests/assert/50-assert.c
 lib/tests/mes/50-itoa.c
 lib/tests/posix/50-getenv.c
+lib/tests/stdlib/50-abort-blocked.c
+lib/tests/stdlib/50-abort-ignored.c
 lib/tests/stdlib/50-calloc-fail.c
 lib/tests/stdlib/50-malloc.c
 lib/tests/stdlib/50-malloc-fail.c
