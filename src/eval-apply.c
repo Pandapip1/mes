@@ -257,6 +257,8 @@ eval_compiled ()
   long argno = 0;
 
 #if (__riscv && (__GNUC__ || __TINYC__)) || (!__riscv && !__M2__)
+  jmp_buf outer_jmp_buf;
+  memcpy (outer_jmp_buf, JMP_BUF, sizeof (jmp_buf));
   int res = setjmp (JMP_BUF);
   if (res != 0)
     goto throw;
@@ -680,7 +682,12 @@ builtin_1:
 
             /* We came from a C `apply` */
             if (fn == cell_nil)
-              return res;
+              {
+#if (__riscv && (__GNUC__ || __TINYC__)) || (!__riscv && !__M2__)
+                memcpy (JMP_BUF, outer_jmp_buf, sizeof (jmp_buf));
+#endif
+                return res;
+              }
 
             stack_push (res);
 
