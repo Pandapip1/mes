@@ -410,6 +410,20 @@ readlink_ (struct scm *file_name)
 }
 
 struct scm *
+canonicalize_path (struct scm *file_name)
+{
+  if (file_name->type != TSTRING)
+    error (cell_symbol_wrong_type_arg,
+           cons (file_name, cstring_to_symbol ("canonicalize-path")));
+  char *path = realpath (cell_bytes (file_name->string), 0);
+  if (path == 0)
+    system_error ("Could not canonicalize path", file_name);
+  struct scm *result = make_string0 (path);
+  free (path);
+  return result;
+}
+
+struct scm *
 umask_ (struct scm *args)
 {
   mode_t mask;

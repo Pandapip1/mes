@@ -68,4 +68,24 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
       (delete-file link)
       target)))
 
+(pass-if-equal "canonicalize-path"
+    (string-append (getcwd) "/canonicalize-test.dir")
+  (let* ((dir "canonicalize-test.dir")
+         (sub (string-append dir "/sub"))
+         (link "canonicalize-test.link"))
+    (mkdir dir)
+    (mkdir sub)
+    (symlink sub link)
+    (let ((path (canonicalize-path (string-append link "/./.."))))
+      (delete-file link)
+      (rmdir sub)
+      (rmdir dir)
+      path)))
+
+(pass-if-equal "canonicalize-path reports errno"
+    ENOENT
+  (catch 'system-error
+    (lambda () (canonicalize-path "no-such-file"))
+    (lambda args (system-error-errno args))))
+
 (result 'report)
