@@ -42,12 +42,7 @@ abort_ ()                   /*:((name . "abort")) */
 {
   if (g_debug > 0)
     eputs ("abort!\n");
-  if (__raise (SIGABRT) < 0) /* could not raise SIGABRT */
-    {
-      /* Fail in any way possible */
-      char* x = 0;
-      x[0] = 2;
-    }
+  abort ();
   return cell_unspecified;
 }
 

@@ -90,6 +90,9 @@ ARGS, or #f."
 (define (status:exit-val status)
   (ash status -8))
 
+(define (status:term-sig status)
+  (logand status #x7f))
+
 (define (stat:dev st)        (vector-ref st  0))
 (define (stat:ino st)        (vector-ref st  1))
 (define (stat:mode st)       (vector-ref st  2))

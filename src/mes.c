@@ -26,6 +26,7 @@
 
 #include <fcntl.h>
 #include <limits.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
@@ -70,6 +71,8 @@ mes_environment (int argc, char **argv)
        errno_name = errno_name->cdr)
     a = acons (string_to_symbol (errno_name->car->car),
                errno_name->car->cdr, a);
+
+  a = acons (cstring_to_symbol ("SIGABRT"), make_number (SIGABRT), a);
 
 #if !MES_MINI
   struct scm *lst = cell_nil;

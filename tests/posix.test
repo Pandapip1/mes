@@ -133,4 +133,8 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
                (not (memv (car codes) (cdr codes)))
                (loop (cdr codes)))))))
 
+(pass-if-equal "abort raises SIGABRT"
+    SIGABRT
+  (status:term-sig (system* (or (getenv "MES") "bin/mes") "-c" "(abort)")))
+
 (result 'report)
