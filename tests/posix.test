@@ -113,4 +113,24 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
     "No such file or directory"
   (strerror ENOENT))
 
+(pass-if-equal "canonicalize-path reports ELOOP"
+    ELOOP
+  (let ((link "canonicalize-loop.link"))
+    (symlink link link)
+    (let ((errno (catch 'system-error
+                   (lambda () (canonicalize-path link))
+                   (lambda args (system-error-errno args)))))
+      (delete-file link)
+      errno)))
+
+(pass-if "errno names"
+  (let ((codes (list EACCES EINTR EIO EISDIR ELOOP EMFILE ENAMETOOLONG
+                     ENFILE ENOENT ENOMEM ENOTDIR ENXIO EOVERFLOW)))
+    (let loop ((codes codes))
+      (or (null? codes)
+          (and (integer? (car codes))
+               (> (car codes) 0)
+               (not (memv (car codes) (cdr codes)))
+               (loop (cdr codes)))))))
+
 (result 'report)

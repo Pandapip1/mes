@@ -261,8 +261,18 @@ errno_names ()
 {
   struct scm *a = cell_nil;
   a = acons (make_string0 ("EACCES"), make_number (EACCES), a);
+  a = acons (make_string0 ("EINTR"), make_number (EINTR), a);
+  a = acons (make_string0 ("EIO"), make_number (EIO), a);
+  a = acons (make_string0 ("EISDIR"), make_number (EISDIR), a);
+  a = acons (make_string0 ("ELOOP"), make_number (ELOOP), a);
+  a = acons (make_string0 ("EMFILE"), make_number (EMFILE), a);
+  a = acons (make_string0 ("ENAMETOOLONG"), make_number (ENAMETOOLONG), a);
+  a = acons (make_string0 ("ENFILE"), make_number (ENFILE), a);
   a = acons (make_string0 ("ENOENT"), make_number (ENOENT), a);
+  a = acons (make_string0 ("ENOMEM"), make_number (ENOMEM), a);
   a = acons (make_string0 ("ENOTDIR"), make_number (ENOTDIR), a);
+  a = acons (make_string0 ("ENXIO"), make_number (ENXIO), a);
+  a = acons (make_string0 ("EOVERFLOW"), make_number (EOVERFLOW), a);
   return a;
 }
 
