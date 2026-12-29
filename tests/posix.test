@@ -34,8 +34,6 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
 
 (pass-if-eq "system*" 256 (system* "false"))
 
-(define ENOENT 2)
-
 (pass-if-equal "stat reports errno"
     ENOENT
   (catch 'system-error
@@ -87,5 +85,28 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
   (catch 'system-error
     (lambda () (canonicalize-path "no-such-file"))
     (lambda args (system-error-errno args))))
+
+(pass-if-equal "canonicalize-path reports ENOTDIR"
+    ENOTDIR
+  (catch 'system-error
+    (lambda () (canonicalize-path "/dev/null/no-such-file"))
+    (lambda args (system-error-errno args))))
+
+(let ((dir "canonicalize-test.dir"))
+  (mkdir dir)
+  (chmod dir 0)
+  (pass-if-equal "canonicalize-path reports EACCES"
+      EACCES
+    (if (access? dir X_OK)
+        (begin
+          (display (string-append "test: canonicalize-path reports EACCES: "
+                                  "this test needs a non-root user: "
+                                  "root bypasses permissions\n"))
+          'permissions-bypassed)
+        (catch 'system-error
+          (lambda () (canonicalize-path (string-append dir "/file")))
+          (lambda args (system-error-errno args)))))
+  (chmod dir #o700)
+  (rmdir dir))
 
 (result 'report)

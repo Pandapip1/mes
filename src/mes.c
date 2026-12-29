@@ -65,6 +65,12 @@ mes_environment (int argc, char **argv)
 #endif
   a = acons (cell_symbol_arch, make_string0 (arch), a);
 
+  struct scm *errno_name;
+  for (errno_name = errno_names (); errno_name != cell_nil;
+       errno_name = errno_name->cdr)
+    a = acons (string_to_symbol (errno_name->car->car),
+               errno_name->car->cdr, a);
+
 #if !MES_MINI
   struct scm *lst = cell_nil;
   int i;

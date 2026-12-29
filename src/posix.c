@@ -257,6 +257,16 @@ system_error (char const *message, struct scm *file_name)
 }
 
 struct scm *
+errno_names ()
+{
+  struct scm *a = cell_nil;
+  a = acons (make_string0 ("EACCES"), make_number (EACCES), a);
+  a = acons (make_string0 ("ENOENT"), make_number (ENOENT), a);
+  a = acons (make_string0 ("ENOTDIR"), make_number (ENOTDIR), a);
+  return a;
+}
+
+struct scm *
 open_ (struct scm *file_name, struct scm *flags)
 {
   int mode = S_IRUSR | S_IWUSR;
