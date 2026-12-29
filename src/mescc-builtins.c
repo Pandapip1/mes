@@ -41,6 +41,7 @@ a = init_builtin (&index, "symlink", 2, &symlink_, a);
 a = init_builtin (&index, "readlink", 1, &readlink_, a);
 a = init_builtin (&index, "canonicalize-path", 1, &canonicalize_path, a);
 a = init_builtin (&index, "strerror", 1, &strerror_, a);
+a = init_builtin (&index, "errno-value", 1, &errno_value, a);
 a = init_builtin (&index, "umask", -1, &umask_, a);
 a = init_builtin (&index, "utime", 3, &utime_, a);
 a = init_builtin (&index, "sleep", 1, &sleep_, a);

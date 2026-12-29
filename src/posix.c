@@ -272,6 +272,22 @@ errno_names ()
 }
 
 struct scm *
+errno_value (struct scm *name)
+{
+  if (name->type != TSTRING)
+    error (cell_symbol_wrong_type_arg,
+           cons (name, cstring_to_symbol ("errno-value")));
+  struct scm *errno_name;
+  for (errno_name = errno_names (); errno_name != cell_nil;
+       errno_name = errno_name->cdr)
+    if (string_equal_p (errno_name->car->car, name) == cell_t)
+      return errno_name->car->cdr;
+  return error (cell_symbol_system_error,
+                cons (make_string0 ("Unknown errno name"),
+                      cons (name, cell_nil)));
+}
+
+struct scm *
 open_ (struct scm *file_name, struct scm *flags)
 {
   int mode = S_IRUSR | S_IWUSR;
