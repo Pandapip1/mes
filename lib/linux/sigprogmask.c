@@ -29,6 +29,7 @@ sigprocmask (int how, sigset_t const *set, sigset_t * oldset)
 #if SYS_sigprocmask
   return _sys_call3 (SYS_sigprocmask, (long) how, (long) set, (long) oldset);
 #else
-  return _sys_call3 (SYS_rt_sigprocmask, (long) how, (long) set, (long) oldset);
+  return _sys_call4 (SYS_rt_sigprocmask, (long) how, (long) set, (long) oldset,
+                     sizeof (sigset_t));
 #endif
 }

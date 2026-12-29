@@ -222,6 +222,7 @@ lib/stub/readdir.c
 lib/stub/readlink.c
 lib/stub/rename.c
 lib/stub/rmdir.c
+lib/stub/sigprocmask.c
 lib/stub/stat.c
 lib/stub/symlink.c
 lib/stub/time.c
@@ -264,6 +265,7 @@ lib/linux/readdir.c
 lib/linux/readlink.c
 lib/linux/rename.c
 lib/linux/rmdir.c
+lib/linux/sigprogmask.c
 lib/linux/stat.c
 lib/linux/symlink.c
 lib/linux/time.c
@@ -448,7 +450,6 @@ lib/linux/setgid.c
 lib/linux/settimer.c
 lib/linux/setuid.c
 lib/linux/signal.c
-lib/linux/sigprogmask.c
 "
 fi
 
