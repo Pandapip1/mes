@@ -102,7 +102,7 @@
     (format (current-error-port) "parsing: input\n"))
   ((compose ast-strip-inline
             ast-strip-attributes
-            ast-strip-const
+            ast-strip-qualifiers
             ast-strip-comment)
    (c99-input->full-ast #:prefix prefix #:defines defines #:includes includes #:arch arch #:verbose? verbose?)))
 
@@ -120,6 +120,13 @@
 (define (qual-const? qual)
   (or (equal? qual "const")             ;Nyacc <  1.04.0
       (equal? qual '(const))))          ;Nyacc >= 1.04.0
+
+(define (qual-volatile? qual)
+  (or (equal? qual "volatile")          ;Nyacc <  1.04.0
+      (equal? qual '(volatile))))       ;Nyacc >= 1.04.0
+
+(define (qual-ignored? qual)
+  (or (qual-const? qual) (qual-volatile? qual)))
 
 
 (define (ast-strip-attributes o)
@@ -141,20 +148,20 @@
                    (cons (ast-strip-inline h) (ast-strip-inline t))))
     (_  o)))
 
-(define (ast-strip-const o)
+(define (ast-strip-qualifiers o)
   (pmatch o
-    ((type-qual ,qual) (if (qual-const? qual) #f o))
+    ((type-qual ,qual) (if (qual-ignored? qual) #f o))
     ((pointer (type-qual-list (type-qual ,qual)) . ,rest)
-     (if (qual-const? qual) `(pointer ,@rest) o))
+     (if (qual-ignored? qual) `(pointer ,@rest) o))
     ((decl-spec-list (type-qual ,qual))
-     (if (qual-const? qual) #f
+     (if (qual-ignored? qual) #f
          `(decl-spec-list (type-qual ,qual))))
     ((decl-spec-list (type-qual ,qual) . ,rest)
-     (if (qual-const? qual) `(decl-spec-list ,@rest)
-         `(decl-spec-list (type-qual ,qual) ,@(map ast-strip-const rest))))
+     (if (qual-ignored? qual) `(decl-spec-list ,@rest)
+         `(decl-spec-list (type-qual ,qual) ,@(map ast-strip-qualifiers rest))))
     ((decl-spec-list (type-qual-list (type-qual ,qual)) . ,rest)
-     (if (qual-const? qual) `(decl-spec-list ,@rest)
-         `(decl-spec-list (type-qual-list (type-qual ,qual)) ,@(map ast-strip-const rest))))
-    ((,h . ,t) (if (list? o) (filter-map ast-strip-const o)
-                   (cons (ast-strip-const h) (ast-strip-const t))))
+     (if (qual-ignored? qual) `(decl-spec-list ,@rest)
+         `(decl-spec-list (type-qual-list (type-qual ,qual)) ,@(map ast-strip-qualifiers rest))))
+    ((,h . ,t) (if (list? o) (filter-map ast-strip-qualifiers o)
+                   (cons (ast-strip-qualifiers h) (ast-strip-qualifiers t))))
     (_  o)))
