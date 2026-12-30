@@ -50,20 +50,16 @@ assoc_string (struct scm *x, struct scm *a)     /*:((internal)) */
 struct scm *
 car (struct scm *x)
 {
-#if !__MESC_MES__
   if (x->type != TPAIR)
     error (cell_symbol_not_a_pair, cons (x, cell_symbol_car));
-#endif
   return x->car;
 }
 
 struct scm *
 cdr (struct scm *x)
 {
-#if !__MESC_MES__
   if (x->type != TPAIR)
     error (cell_symbol_not_a_pair, cons (x, cell_symbol_cdr));
-#endif
   return x->cdr;
 }
 

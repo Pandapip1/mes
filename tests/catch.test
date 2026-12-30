@@ -89,6 +89,18 @@ exec ${MES-bin/mes} --no-auto-compile -L ${0%/*} -L module -C module -e '(tests 
     3
   (+ 1 2))
 
+(pass-if-equal "catch car of a non-pair"
+    'caught
+  (catch #t
+    (lambda () (car 0))
+    (lambda (key . args) 'caught)))
+
+(pass-if-equal "catch cdr of a non-pair"
+    'caught
+  (catch #t
+    (lambda () (cdr 0))
+    (lambda (key . args) 'caught)))
+
 (define deeper-than-the-printer 50)
 
 (define (nest n)
